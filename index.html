@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/bases.css">
+    <link rel="stylesheet" href="./css/index.css">
+
+    <title>Veterinaria La Mary</title>
+
+    <script defer src="./js/sesion.js"></script>
+    <script defer src="./js/header.js"></script>
+
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+        <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="./assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./pages/institucional.html">Institucional</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./pages/contacto.html">Contacto</a></li>   
+                        <li id="link-login">
+                            <a href="./pages/login.html"
+                            class="button btn btn-warning fw-bold px-3 py-2 text-nowrap ms-md-3 mt-3 mt-md-0">Iniciar sesión</a>
+                        </li>                  
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!--SECCIÓN HERO-->
+        <section class="hero position-relative text-white">
+            <img class="imagen_central" src="./assets/images/BannerLaMary.jpg" alt="imagen de una veterinaria con su uniforme junto a un perro y un gato">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative py-5">
+                <div class="row">
+                    <div class="col-lg-7 py-lg-5">
+                        <span class="badge badge-urgencias mb-3">Urgencias las 24 horas</span>
+                        <h2 class="display-5 fw-bold">Atención veterinaria en Concordia</h2>
+                        <p class="lead">Consultas, vacunación, cirugía y urgencias las 24 horas. Más de 15 años acompañando a las familias de la ciudad</p>
+                        <a class="button btn btn-warning btn-lg fw-bold px-4" href="./pages/contacto.html">Pedir un turno</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--SECCIÓN SERVICIOS-->
+        <section class="servicios py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Nuestros servicios</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="icono-servicio mx-auto mb-3" aria-hidden="true">🩺</div>
+                                <h3 class="h4 fw-bold">Consultas</h3>
+                                <p class="text-secondary mb-0">Control clínico general, plan sanitario y seguimiento de mascotas de todas las edades.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="icono-servicio mx-auto mb-3" aria-hidden="true">💉</div>
+                                <h3 class="h4 fw-bold">Vacunación</h3>
+                                <p class="text-secondary mb-0">Calendario completo de vacunas para perros y gatos, con libreta sanitaria al día.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="icono-servicio mx-auto mb-3" aria-hidden="true">🏥</div>
+                                <h3 class="h4 fw-bold">Cirugía</h3>
+                                <p class="text-secondary mb-0">Quirófano equipado, castraciones y cirugías programadas con internación</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--SECCIÓN POR QUÉ ELEGIRNOS-->
+        <section class="por-que py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">¿Por qué elegirnos?</h2>
+                <ul class="motivos list-unstyled row row-cols-1 row-cols-md-2 g-3 mb-0">
+                    <li class="col"><div class="motivo">Guardia de urgencias las 24 horas, todos los días</div></li>
+                    <li class="col"><div class="motivo">Equipo de 6 profesionales matriculados</div></li>
+                    <li class="col"><div class="motivo">Laboratorio de análisis en el mismo local</div></li>
+                    <li class="col"><div class="motivo">Farmacia veterinaria y alimentos balanceados</div></li>
+                </ul>
+            </div>
+        </section>
+
+        <!--SECCIÓN HORARIOS-->
+        <section class="horarios py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Horarios de atención</h2>
+                <div class="table-responsive mx-auto" style="max-width: 720px;">
+                    <table class="tabla_horarios table table-hover align-middle text-center mb-0">
+                        <thead>
+                            <tr>
+                                <th>Día</th>
+                                <th>Mañana</th>
+                                <th>Tarde</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lunes a viernes</td>
+                                <td>08 a 13 hs.</td>
+                                <td>16 a 20 hs.</td>
+                            </tr>
+                            <tr>
+                                <td>Sábados</td>
+                                <td>09 a 12 hs.</td>
+                                <td>Cerrado</td>
+                            </tr>
+                            <tr class="fila-urgencias fw-bold">
+                                <td>Urgencias</td>
+                                <td>24 hs.</td>
+                                <td>24 hs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/pacientes.css">
+    <title>Registro de pacientes | Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+
+    <script defer src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script defer src="../js/pacientes.js"></script>
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>                     
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#" >Pacientes</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5"> 
+            <div class="row g-4">
+                <article class="col-12 col-lg-7">
+                    <span class="badge rounded-pill text-bg-secondary fw-semibold">MASCOTAS</span>
+                    <h2 class="fs-1 fw-semibold mt-2">
+                        Lista de Pacientes 
+                        <span class="badge text-bg-secondary align-middle fs-5" id="total">0</span>
+                    </h2>
+                    <div class="table-responsive-md">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Mascota</th>
+                                    <th>Dueño</th>
+                                    <th>Especie</th>
+                                    <th>Color</th>
+                                    <th>Edad</th>
+                                    <th>Peso</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listado-mascotas">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="col-12 col-lg-5">
+                    <form class="d-flex flex-column gap-3 p-4 bg-body-tertiary rounded-4" id="form-mascota">
+                        <h3 class="fs-4">Registrar mascota</h3>
+                        <div>
+                            <label for="nombreMascota" class="form-label fw-semibold">Nombre de la mascota</label>
+                            <input type="text" name="nombreMascota" id="nombreMascota" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="nombreDuenio" class="form-label fw-semibold">Nombre del dueño</label>
+                            <input type="text" name="nombreDuenio" id="nombreDuenio" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="especie" class="form-label fw-semibold">Especie</label>
+                            <select name="especie" id="especie" class="form-select">
+                                <option value="Perro">Perro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Conejo">Conejo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="color" class="form-label fw-semibold">Color</label>
+                            <input type="text" name="color" id="color" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="edad" class="form-label fw-semibold">Edad</label>
+                            <input class="form-control" type="number" name="edad" id="edad" required>
+                        </div>
+                        <div>
+                            <label for="peso" class="form-label fw-semibold">Peso en kg</label>
+                            <input class="form-control" type="number" name="peso" id="peso" step="0.1" inputmode="decimal" placeholder="Ejemplo 4.5" required>
+                        </div>
+                        <div>
+                            <button id="botonAgregarMascota" class="btn btn-warning fw-bold" type="submit" >Agregar Mascota</button>
+                        </div>
+                    </form>
+                    
+                </article>
+
+            </div>
+        </section>
+            <div class="modal fade" id="modal-editar" tabindex="-1" aria-labelledby="titulo-editar" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-4" id="titulo-editar">Editar datos de la mascota</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form class="d-flex flex-column gap-3" id="form-editar">
+                                <div>
+                                    <label for="editarNombreMascota" class="form-label fw-semibold">Nombre de la mascota</label>
+                                    <input type="text" name="editarNombreMascota" id="editarNombreMascota" class="form-control" required>
+                                </div>
+                                <div>
+                                    <label for="editarNombreDuenio" class="form-label fw-semibold">Nombre del dueño</label>
+                                    <input type="text" name="editarNombreDuenio" id="editarNombreDuenio" class="form-control" required>
+                                </div>
+                                <div>
+                                    <label for="editarEspecie" class="form-label fw-semibold">Especie</label>
+                                    <select name="editarEspecie" id="editarEspecie" class="form-select">
+                                        <option value="Perro">Perro</option>
+                                        <option value="Gato">Gato</option>
+                                        <option value="Conejo">Conejo</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="editarColor" class="form-label fw-semibold">Color</label>
+                                    <input type="text" name="editarColor" id="editarColor" class="form-control" required>
+                                </div>
+                                <div>
+                                    <label for="editarEdad" class="form-label fw-semibold">Edad</label>
+                                    <input class="form-control" type="number" name="editarEdad" id="editarEdad" min="0" required>
+                                </div>
+                                <div>
+                                    <label for="editarPeso" class="form-label fw-semibold">Peso en kg</label>
+                                    <input class="form-control" type="number" name="editarPeso" id="editarPeso" min="0" step="0.1" inputmode="decimal" placeholder="Ejemplo 4.5" required>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" form="form-editar" class="btn btn-warning fw-bold">Guardar cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+
+       
+</body>
+</html>

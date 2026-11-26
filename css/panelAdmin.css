@@ -1,0 +1,27 @@
+.btn-enlace-verde {
+    background-color: var(--lm-teal);
+    border-color: var(--lm-teal);
+    color: #fff;
+}
+
+.btn-enlace-verde:hover {
+    background-color: var(--lm-teal-dark);
+    border-color: var(--lm-teal-dark);
+    color: #fff;
+}
+
+.card-panel {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-panel:hover {
+    background-color: #e3f3ee;
+}
+
+.card-imagen {
+    transition: box-shadow 0.3s ease;
+}
+
+.card-panel:hover .card-imagen  {
+    box-shadow: 0 0 12px 3px rgba(14, 90, 92, 0.4);
+}

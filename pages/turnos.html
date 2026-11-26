@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/pacientes.css">
+    <title>Registro de turnos | Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+
+    <script defer src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script defer src="../js/turnos.js"></script>
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>                     
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#" >Turnos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <article class="col-12 col-xl-9">
+
+                    <div class="mb-4">
+                        <span class="badge rounded-pill text-bg-secondary fw-semibold">
+                            AGENDA
+                        </span>
+                        <h2 class="fs-1 fw-semibold mt-2">Registrar un turno</h2>
+                        <p class="text-body-secondary">
+                            Completá los datos para agendar una consulta veterinaria.
+                        </p>
+                    </div>
+
+                    <form id="form-turno">
+
+                        <h3 class="fs-4 mb-3">Datos del turno</h3>
+
+                        <div class="mb-3">
+                            <label for="profesional" class="form-label">Profesional</label>
+                            <select class="form-select" id="profesional" name="idVeterinario" required>
+                                <option value="">Seleccioná un profesional</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mascota" class="form-label">Mascota</label>
+                            <select class="form-select" id="mascota" name="idMascota" required>
+                                <option value="">Seleccioná una mascota</option>
+                                <option value="nueva">Registrar nueva mascota</option>
+                            </select>
+                        </div>
+
+                        <div id="datos-mascota-nueva" class="d-none">
+
+                            <h3 class="fs-4 mt-4 mb-3">Registrar mascota</h3>
+
+                            <div class="mb-3">
+                                <label for="nombreMascota" class="form-label">Nombre de la mascota</label>
+                                <input type="text" class="form-control" id="nombreMascota" name="nombreMascota">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nombreDuenio" class="form-label">Nombre del dueño</label>
+                                <input type="text" class="form-control" id="nombreDuenio" name="nombreDuenio">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="especie" class="form-label">Especie</label>
+                                <select class="form-select" id="especie" name="especie">
+                                    <option value="">Seleccioná una especie</option>
+                                    <option value="Perro">Perro</option>
+                                    <option value="Gato">Gato</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="color" class="form-label">Color</label>
+                                <input type="text" class="form-control" id="color" name="color">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="edad" class="form-label">Edad</label>
+                                    <input type="number" class="form-control" id="edad" name="edad" min="0">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="peso" class="form-label">Peso (kg)</label>
+                                    <input type="number" class="form-control" id="peso" name="peso" min="0" step="0.1">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h3 class="fs-4 mb-3">Fecha y horario</h3>
+
+                        <div class="mb-3">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="fecha" name="fecha" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="hora" class="form-label">Horario disponible</label>
+                            <select class="form-select" id="hora" name="hora" required disabled>
+                                <option value="">Primero seleccioná un profesional y una fecha</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="motivo" class="form-label">Motivo de consulta</label>
+                            <textarea class="form-control" id="motivo" name="motivo" rows="3" required></textarea>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h3 class="fs-4 mb-3">Datos de contacto</h3>
+
+                        <div class="mb-3">
+                            <label for="nombreContacto" class="form-label">Nombre del dueño</label>
+                            <input type="text" class="form-control" id="nombreContacto" name="nombreContacto" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="telefono" class="form-label">Teléfono de contacto</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-warning px-4"> Registrar turno </button>
+                        </div>
+
+                    </form>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+       
+</body>
+</html>

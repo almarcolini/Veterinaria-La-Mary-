@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/veterinarios.css">
+    <title>Registro de profesionales| Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>   
+
+    <script defer src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script defer src="../js/veterinarios.js"></script>
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>                     
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#" >Profesionales</a></li>                    
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5"> 
+            <div class="row g-4">
+                <article class="col-12 col-lg-7">
+                    <span class="badge rounded-pill text-bg-secondary fw-semibold">PROFESIONALES</span>
+                    <h2 class="fs-1 fw-semibold mt-2">
+                        Listado de profesionales
+                        <span class="badge text-bg-secondary align-middle fs-5" id="total">0</span>
+                    </h2>
+                    <div class="table-responsive-md">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Nombre y apellido</th>
+                                    <th>Especialización</th>
+                                    <th>Valor de la consulta</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listado-profesionales">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="col-12 col-lg-5">
+                    <form class="d-flex flex-column gap-3 p-4 bg-body-tertiary rounded-4" id="form-veterinarios">
+                        <h3 class="fs-4">Registrar profesional</h3>
+                        <div>
+                            <label for="matricula" class="form-label fw-semibold">N° Matrícula</label>
+                            <input class="form-control" type="number" name="matricula" id="matricula" required>
+                        </div>
+                        <div>
+                            <label for="nombre" class="form-label fw-semibold">Nombre y Apellido</label>
+                            <input type="text" name="nombre" id="nombre" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="especializacion" class="form-label fw-semibold">Especialización</label>
+                            <select id="especializacion" name="especializacion" class="form-select" required>
+                                <option value="" selected disabled>Seleccioná una opción</option>
+                                <option value="Clínica general">Clínica general</option>
+                                <option value="Laboratorio">Laboratorio</option>
+                                <option value="Cirugía">cirugia</option>
+                            </select>
+                        </div>                       
+                        <div>
+                            <label for="valorConsulta" class="form-label fw-semibold">Valor de la consulta</label>
+                            <input class="form-control" type="number" name="valorConsulta" id="valorConsulta" min="0" step="0.01" inputmode="decimal" required>
+                        </div>
+                        <div>
+                            <button id="botonAgregarProfesional" class="btn btn-warning fw-bold" type="submit" >Agregar Profesional</button>
+                        </div>
+                    </form>
+                    
+                </article>
+
+            </div>
+        </section>
+        <div class="modal fade" id="modal-editar" tabindex="-1" aria-labelledby="titulo-editar" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="titulo-editar">Editar datos</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="d-flex flex-column gap-3" id="form-editar">
+                            <div>
+                                <label for="editarMatricula" class="form-label fw-semibold">N° Matrícula</label>
+                                <input class="form-control" type="number" name="editarMatricula" id="editarMatricula" required>
+                            </div>
+                            <div>
+                                <label for="editarNombre" class="form-label fw-semibold">Nombre y Apellido</label>
+                                <input type="text" name="editarNombre" id="editarNombre" class="form-control" required>
+                            </div>
+                            <div>
+                                <label for="editarEspecializacion" class="form-label fw-semibold">Especialización</label>
+                                    <select id="editarEspecializacion" name="editarEspecializacion" class="form-select" required>
+                                        <option value="" selected disabled>Seleccioná una opción</option>
+                                        <option value="Clínica general">Clínica general</option>
+                                        <option value="Laboratorio">Laboratorio</option>
+                                        <option value="Cirugía">cirugia</option>
+                                    </select>
+                            </div>
+                            <div>
+                                <label for="editarValorConsulta" class="form-label fw-semibold">Valor de la consulta</label>
+                                <input class="form-control" type="number" name="editarValorConsulta" id="editarValorConsulta" min="0" step="0.01" inputmode="decimal" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" form="form-editar" class="btn btn-warning fw-bold">Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/institucional.css">
+    <title>Información Institucional | Veterinaria La Mary</title>
+    <script defer src="../js/institucional.js"></script>
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Institucional</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li id="link-login">
+                            <a href="./login.html"
+                            class="button btn btn-warning fw-bold px-3 py-2 text-nowrap ms-md-3 mt-3 mt-md-0">Iniciar sesión</a>
+                        </li>  
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!--QUIENES SOMOS-->
+        <section class="nosotros py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h1 class="fw-bold mb-4">Quiénes somos</h1>
+                        <p>"La Mary" es una clínica veterinaria de Concordia dedicada a la atención de perros y gatos. Trabajamos con un equipo de profesionales matriculados y atendemos tanto consultas programadas como urgencias.</p>
+                        <p class="mb-0">Nuestro objetivo es simple: que cada mascota reciba un buen diagnóstico y que su familia entienda el tratamiento.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="../assets/images/quienesSomos.jpg" alt="Veterinaria La Mary, foto de los profesionales que forman la clínica" class="img-fluid rounded-4 shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--HISTORIA-->
+        <section class="historia py-5 bg-mint">
+            <div class="container">
+                <h2 class="fw-bold mb-2">Nuestra historia</h2>
+                <p class="mb-4">Estos son los momentos más importantes de la veterinaria:</p>
+                <div id="carouselHistoria" class="carousel slide rounded-4 overflow-hidden shadow" data-bs-ride="carousel" data-bs-interval="4000" aria-label="Historia de la veterinaria">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselHistoria" data-bs-slide-to="0" class="active" aria-current="true" aria-label="2009"></button>
+                        <button type="button" data-bs-target="#carouselHistoria" data-bs-slide-to="1" aria-label="2013"></button>
+                        <button type="button" data-bs-target="#carouselHistoria" data-bs-slide-to="2" aria-label="2018"></button>
+                        <button type="button" data-bs-target="#carouselHistoria" data-bs-slide-to="3" aria-label="2024"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="../assets/images/Fachada.jpg" class="d-block w-100" alt="Fachada del consultorio de La Mary inaugurado en 2009.">
+                            <div class="carousel-caption">
+                                <h3 class="h5">2009</h3>
+                                <p class="mb-0">Abrimos el primer consultorio en Av. Ramirez.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="../assets/images/laboratorio.jpg" class="d-block w-100" alt="Laboratorio de La Mary">
+                            <div class="carousel-caption">
+                                <h3 class="h5">2013</h3>
+                                <p class="mb-0">Sumamos el laboratorio de análisis propio.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="../assets/images/quirofano.jpg" class="d-block w-100" alt="Instalaciones del quirófano.">
+                            <div class="carousel-caption">
+                                <h3 class="h5">2018</h3>
+                                <p class="mb-0">Inauguramos el quirófano y la sala de internación.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="../assets/images/Fachada.jpg" class="d-block w-100" alt="Fachada de la veterinaria, que desde 2024 tiene guardia de urgencias las 24 horas.">
+                            <div class="carousel-caption">
+                                <h3 class="h5">2024</h3>
+                                <p class="mb-0">Comenzamos con la guardia de urgencias las 24 horas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselHistoria" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselHistoria" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!--MISIÓN Y VALORES-->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="fw-bold mb-3">Misión y valores</h2>
+                <p class="mb-4">Queremos ser la veterinaria de confianza de las familias de la ciudad, con precios accesibles y atención humana.</p>
+                <ul class="valores list-unstyled row row-cols-1 row-cols-md-2 g-3 mb-0">
+                    <li class="col"><div class="valor">Trato responsable con cada animal.</div></li>
+                    <li class="col"><div class="valor">Formación continua de todo el equipo.</div></li>
+                    <li class="col"><div class="valor">Explicaciones claras para el dueño de la mascota.</div></li>
+                    <li class="col"><div class="valor">Atención de urgencias todos los días del año.</div></li>
+                </ul>
+            </div>
+        </section>
+
+        <!--EQUIPO-->
+        <section class="py-5 bg-mint">
+            <div class="container">
+                <h2 class="fw-bold mb-4">Nuestro equipo</h2>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Profesional</th>
+                                <th>Especialidad</th>
+                                <th>Matrícula</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listado-profesionales">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!--CARDS DE INSTALACIONES-->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-4">Nuestras instalaciones</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="card-title h4 fw-bold">Consultorios</h3>
+                                <p class="card-text text-secondary mb-0">Contamos con consultorios equipados para brindar atención clínica y controles generales.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="card-title h4 fw-bold">Laboratorio</h3>
+                                <p class="card-text text-secondary mb-0">Análisis clínicos en el mismo local, con resultados en el día.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="card-title h4 fw-bold">Quirófano</h3>
+                                <p class="card-text text-secondary mb-0">Sala de cirugía con internación para la recuperación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--LLAMADO A LA ACCIÓN-->
+        <section class="cta py-5 text-center">
+            <div class="container">
+                <h2 class="fw-bold mb-4">¿Querés conocernos?</h2>
+                <a class="button btn btn-warning btn-lg fw-bold px-4" href="./contacto.html">Dejá tu consulta</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

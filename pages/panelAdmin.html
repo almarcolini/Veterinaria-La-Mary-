@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/panelAdmin.css">
+    <title>Panel Administrativo | Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+    
+    <script defer src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script defer src="../js/panelAdmin.js"></script>
+
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                    </ul>                
+                    
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5">
+            <div class="card shadow-sm p-4">
+
+                <div class="border-bottom pb-3 mb-4">
+                    <h2 class="mb-0">
+                        Hola, <span id="nombre-usuario"></span>
+                    </h2>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+                    <article class="col">
+                        <div class="card h-100 card-panel">
+                            <div class="card-body d-flex flex-column gap-2">
+                                <h3 class="card-title fs-4">Mascotas</h3>
+                                <img src="../assets/images/card_mascota.jpg" class="img-fluid rounded-3 card-imagen" alt="Ilustración de mascotas">
+                                <p class="card-text">Alta, edición y baja de mascotas</p>
+                                <span id="total-mascotas" class="badge text-bg-warning align-self-start"> 0 registradas </span>
+                                <a href="./pacientes.html" class="btn btn-enlace-verde mt-auto"> Ingresar </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col">
+                        <div class="card h-100 card-panel">
+                            <div class="card-body d-flex flex-column gap-2">
+                                <h3 class="card-title fs-4">Profesionales</h3>
+                                <img src="../assets/images/card_veterinarios.jpg" class="img-fluid rounded-3 card-imagen" alt="Ilustración de profesionales veterinarios">
+                                <p class="card-text">Gestión del equipo profesional</p>
+                                <a href="./veterinarios.html" class="btn btn-enlace-verde mt-auto"> Ingresar </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col">
+                        <div class="card h-100 card-panel">
+                            <div class="card-body d-flex flex-column gap-2">
+                                <h3 class="card-title fs-4">Turnos</h3>
+                                <img src="../assets/images/card_turnos.jpg" class="img-fluid rounded-3 card-imagen" alt="Ilustración de una agenda">
+                                <p class="card-text">Agenda de turnos de la clínica</p>
+                                <a href="./turnos.html" class="btn btn-enlace-verde mt-auto"> Registrar un nuevo turno </a>
+                                <a href="./turnosListado.html" class="btn btn-enlace-verde mt-auto"> Listado de turnos </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col">
+                        <div class="card h-100 card-panel">
+                            <div class="card-body d-flex flex-column gap-2">
+                                <h3 class="card-title fs-4">Historia Clínica</h3>
+                                <img src="../assets/images/card_historias.jpg" class="img-fluid rounded-3 card-imagen" alt="Ilustración de historias clínicas">
+                                <p class="card-text">Registro de consultas y tratamientos</p>
+                                <a href="./historiaClinica.html" class="btn btn-enlace-verde mt-auto"> Ingresar </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>  
+        </section>
+
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+    
+</body>
+</html>

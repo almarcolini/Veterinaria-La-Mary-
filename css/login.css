@@ -1,0 +1,38 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lm-mint);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.login-card {
+    max-width: 450px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-top: 5px solid var(--lm-teal);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(9, 63, 65, 0.12);
+}
+
+.login-card h3 {
+    color: var(--lm-teal);
+}
+
+.btn-login {
+    background-color: var(--lm-yellow);
+    color: var(--lm-ink);
+    border: none;
+    border-radius: 50rem;
+    font-weight: 800;
+}
+
+.btn-login:hover {
+    background-color: var(--lm-yellow);
+    filter: brightness(0.95);
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/contacto.css">
+
+    <title>Contacto | Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+
+
+
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+       <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="/index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Contacto</a></li>
+                        <li id="link-login">
+                            <a href="./login.html"
+                            class="button btn btn-warning fw-bold px-3 py-2 text-nowrap ms-md-3 mt-3 mt-md-0">Iniciar sesión</a>
+                        </li>  
+                    </ul>
+                  
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!--TÍTULO DE LA PÁGINA-->
+        <section class="titulo-pagina py-5">
+            <div class="container">
+                <h1 class="fw-bold">Contactanos</h1>
+                <p class="lead mb-0">¿Necesitás hacer una consulta? Estamos para ayudarte.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 g-lg-5">
+                    <!--FORMULARIO-->
+                    <section class="FormularioContacto col-lg-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body p-4 p-lg-5">
+                                <h2 class="h3 fw-bold mb-4">Escribinos</h2>
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="emailFormulario" class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control form-control-lg" id="emailFormulario" autocomplete="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="nombreCliente" class="form-label fw-semibold">Nombre y apellido</label>
+                                        <input type="text" class="form-control form-control-lg" id="nombreCliente" autocomplete="name" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="mensajeFormulario" class="form-label fw-semibold">Contanos en qué podemos ayudarte</label>
+                                        <textarea class="form-control form-control-lg" id="mensajeFormulario" rows="4" required></textarea>
+                                    </div>
+                                    <button type="submit" class="button btn btn-warning btn-lg fw-bold px-4">Enviar consulta</button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!--MAPA Y DATOS-->
+                    <section class="mapa col-lg-6">
+                        <iframe title="Mapa de la ubicación de Veterinaria La Mary" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4816.779853411257!2d-58.04523754256925!3d-31.387178467731157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ade867f3129479%3A0x13487e43be2a107c!2sRam%C3%ADrez%201234%2C%20E3202GIN%20Concordia%2C%20Entre%20R%C3%ADos!5e0!3m2!1ses-419!2sar!4v1788818547461!5m2!1ses-419!2sar" width="100%" height="360" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <ul class="datos list-unstyled mt-4 mb-0">
+                            <li><strong>Dirección:</strong> Av. Ramirez 1234, Concordia, Entre Ríos</li>
+                            <li><strong>Lunes a viernes:</strong> 08 a 13 hs. y 16 a 20 hs.</li>
+                            <li><strong>Sábados:</strong> 09 a 12 hs.</li>
+                            <li><strong>Urgencias:</strong> las 24 horas</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+main {
+    background-color: var(--lm-mint);
+}
+
+main h2,
+main h3 {
+    color: var(--lm-teal);
+}
+
+
+#form-mascota {
+    background-color: #fff !important;
+    border: 1px solid #d5e8e1;
+    border-top: 4px solid var(--lm-teal);
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(9, 63, 65, 0.08);
+}
+
+.table thead th {
+    background-color: var(--lm-teal);
+    color: #fff;
+}
+
+.table {
+    --bs-table-striped-bg: #f0f8f5;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lm-teal);
+    box-shadow: 0 0 0 0.2rem rgba(14, 90, 92, 0.15);
+}

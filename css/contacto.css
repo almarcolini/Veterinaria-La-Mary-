@@ -1,0 +1,17 @@
+body { font-family: var(--bs-body-font-family); color: var(--lm-ink); }
+h1, h2, h3 { color: var(--lm-teal); }
+
+.titulo-pagina { background: var(--lm-mint); }
+
+.FormularioContacto .form-control { border-radius: .6rem; border-color: #c9d8d5; }
+.FormularioContacto .form-control:focus {
+    border-color: var(--lm-teal);
+    box-shadow: 0 0 0 .25rem rgba(14, 90, 92, .2);
+}
+.button { border-radius: 50rem; }
+
+.mapa iframe { border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .1); }
+.datos li { padding: .5rem 0; border-bottom: 1px solid #d8e6e2; }
+.datos li:last-child { border-bottom: 0; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lm-yellow); outline-offset: 2px; }

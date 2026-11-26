@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bases.css">
+    <link rel="stylesheet" href="../css/historiaClinica.css">
+    <title>Historia clínica | Veterinaria La Mary</title>
+
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/header.js"></script>
+    <script defer src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script defer src="../js/historiaClinica.js"></script>
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+         <nav id="navegacion" class="navbar navbar-expand-md">
+            <div class="container">
+                <a href="../index.html" class="navbar-brand logotipo d-flex align-items-center gap-2">
+                    <img src="../assets/icon/Logo.png" alt="Logo de la marca" style="height: 45px; width: auto">
+                    <div class="lh-1">
+                        <h1 class="h4 fw-extrabold mb-0">La Mary</h1>
+                        <h2 class="fs-6 fw-semibold mb-0">Clínica veterinaria</h2>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./institucional.html">Institucional</a></li>                     
+                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#" >Historia Clínica</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5">
+            <div class="row g-4">
+                <article class="col-12 col-lg-7">
+                    <span class="badge rounded-pill text-bg-secondary fw-semibold">HISTORIA CLÍNICA</span>
+                    <h2 class="fs-1 fw-semibold mt-2">
+                        Registro de consultas y tratamientos
+                        <span class="badge text-bg-secondary align-middle fs-5" id="total">0</span>
+                    </h2>
+
+                    <div class="mb-3">
+                        <label for="filtroMascota" class="form-label fw-semibold">Filtrar por mascota</label>
+                        <select id="filtroMascota" class="form-select"></select>
+                    </div>
+
+                    <div class="table-responsive-md">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Mascota</th>
+                                    <th>Veterinario</th>
+                                    <th>Motivo</th>
+                                    <th>Diagnóstico</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listado-consultas">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="col-12 col-lg-5">
+                    <form class="d-flex flex-column gap-3 p-4 bg-body-tertiary rounded-4" id="form-consulta">
+                        <h3 class="fs-4">Registrar consulta</h3>
+
+                        <div id="aviso" class="alert alert-warning d-none mb-0" role="alert"></div>
+
+                        <div>
+                            <label for="mascota" class="form-label fw-semibold">Mascota</label>
+                            <select name="mascota" id="mascota" class="form-select" required></select>
+                        </div>
+                        <div>
+                            <label for="veterinario" class="form-label fw-semibold">Veterinario que atendió</label>
+                            <select name="veterinario" id="veterinario" class="form-select" required></select>
+                        </div>
+                        <div>
+                            <label for="fecha" class="form-label fw-semibold">Fecha de la consulta</label>
+                            <input type="date" name="fecha" id="fecha" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="motivo" class="form-label fw-semibold">Motivo de la consulta</label>
+                            <input type="text" name="motivo" id="motivo" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="diagnostico" class="form-label fw-semibold">Diagnóstico</label>
+                            <textarea name="diagnostico" id="diagnostico" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div>
+                            <label for="tratamiento" class="form-label fw-semibold">Tratamiento indicado</label>
+                            <textarea name="tratamiento" id="tratamiento" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div>
+                            <label for="medicacion" class="form-label fw-semibold">Medicación (opcional)</label>
+                            <input type="text" name="medicacion" id="medicacion" class="form-control" placeholder="Nombre, dosis y duración">
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label for="peso" class="form-label fw-semibold">Peso en kg</label>
+                                <input type="number" name="peso" id="peso" class="form-control" min="0" step="0.1" inputmode="decimal" placeholder="Ejemplo 4.5">
+                            </div>
+                            <div class="col-6">
+                                <label for="temperatura" class="form-label fw-semibold">Temperatura en °C</label>
+                                <input type="number" name="temperatura" id="temperatura" class="form-control" min="30" max="45" step="0.1" inputmode="decimal" placeholder="Ejemplo 38.5">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="proximoControl" class="form-label fw-semibold">Próximo control (opcional)</label>
+                            <input type="date" name="proximoControl" id="proximoControl" class="form-control">
+                        </div>
+                        <div>
+                            <label for="observaciones" class="form-label fw-semibold">Observaciones (opcional)</label>
+                            <textarea name="observaciones" id="observaciones" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <span id="mensajeError" class="text-danger"></span>
+
+                        <div>
+                            <button id="botonAgregarConsulta" class="btn btn-warning fw-bold" type="submit">Agregar Consulta</button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+
+        <div class="modal fade" id="modal-historial" tabindex="-1" aria-labelledby="titulo-historial" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="titulo-historial">Historial completo</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="datos-mascota" class="p-3 bg-body-tertiary rounded-3 mb-4"></div>
+                        <div id="lista-historial"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Veterinaria La Mary | Av. Ramirez 1234, Concordia, Entre Ríos</p>
+            <p class="mb-0 small">Trabajo Final Integrador - Introducción al Desarrollo Web 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>

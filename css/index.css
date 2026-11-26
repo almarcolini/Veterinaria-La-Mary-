@@ -1,0 +1,36 @@
+body { font-family: var(--bs-body-font-family); color: var(--lm-ink); }
+
+h1, h2, h3 { color: var(--lm-teal); }
+
+.hero { min-height: 480px; display: flex; align-items: center; overflow: hidden; }
+.hero .imagen_central { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 63, 65, .92) 0%, rgba(9, 63, 65, .55) 60%, rgba(9, 63, 65, .2) 100%); }
+.hero h2 { color: #fff; }
+.badge-urgencias { background: var(--lm-yellow); color: var(--lm-ink); font-size: .9rem; padding: .5em .9em; }
+.hero .button { border-radius: 50rem; }
+
+.icono-servicio {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--lm-mint); font-size: 2rem;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.por-que { background: var(--lm-mint); }
+.motivo {
+    height: 100%; background: #fff; border-radius: .75rem;
+    padding: 1rem 1.25rem 1rem 3.25rem; position: relative;
+    font-weight: 600; box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .06);
+}
+.motivo::before {
+    content: "✓"; position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%);
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--lm-teal); color: #fff; font-size: .9rem;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.tabla_horarios { border-radius: .75rem; overflow: hidden; box-shadow: 0 .125rem .75rem rgba(0, 0, 0, .08); }
+.tabla_horarios thead th { background: var(--lm-teal); color: #fff; padding: .9rem; }
+.tabla_horarios td { padding: .9rem; }
+.fila-urgencias td { background: #fff4d9; color: var(--lm-teal-dark); }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lm-yellow); outline-offset: 2px; }

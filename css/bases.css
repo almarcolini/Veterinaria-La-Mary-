@@ -1,0 +1,39 @@
+.logotipo, .logotipo h1, .logotipo h2 { color: var(--lm-teal); text-decoration: none; }
+.navbar .nav-link { font-weight: 700; color: var(--lm-ink); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--lm-teal); }
+.navbar .nav-link.active { box-shadow: inset 0 -3px 0 var(--lm-yellow); }
+
+.btn-enlace-verde {
+    background-color: var(--lm-teal);
+    border-color: var(--lm-teal);
+    color: #fff;
+}
+
+.btn-enlace-verde:hover {
+    background-color: var(--lm-teal-dark);
+    border-color: var(--lm-teal-dark);
+    color: #fff;
+}
+
+footer { background: var(--lm-teal-dark); color: #fff; }
+
+:root {
+    --lm-teal: #0e5a5c;
+    --lm-teal-dark: #093f41;
+    --lm-mint: #e3f3ee;
+    --lm-yellow: #f2b84b;
+    --lm-ink: #1e2b2e;
+    --bs-body-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-body-color: var(--lm-ink);
+    --bs-link-color: var(--lm-teal);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}

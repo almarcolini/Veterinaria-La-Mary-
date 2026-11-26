@@ -1,0 +1,17 @@
+main {
+    background-color: var(--lm-mint);
+}
+
+main h2,
+main h3 {
+    color: var(--lm-teal);
+}
+
+.table thead th {
+    background-color: var(--lm-teal);
+    color: #fff;
+}
+
+.table {
+    --bs-table-striped-bg: #f0f8f5;
+}
